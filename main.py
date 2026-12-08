@@ -10,11 +10,11 @@ action, a concrete tool chain with settings, a sound lock, and a QC rule.
 from pathlib import Path
 
 ENTRY = """MILO FORMULA - SCENE-LOCKED
-LOCK BLOCK (paste verbatim in every prompt): 'Milo: small orange tabby, amber eyes, cream chest, torn left-ear tip, red collar, brass bell, head=1/3 body, 4 white paws. Rain Lantern: squat brass, 2700K amber glow, rain-beaded glass.' Painterly 2.5D, teal/orange, 24fps.
-SCENE SLOT (add only): [n: place; ONE action; locked wide, 8% push-in; diagonal rain]. S1 wet street: shakes off rain. S2 alley: lantern flickers on. S3 bridge: follows glow. S4 doorstep: glow steadies, sleeps by it.
-WORKFLOW: 1) Turnaround (front/side/3/4), Midjourney v6 --cref <turnaround> --cw 100, seed 4177. 2) Runway Gen-4 image-to-video, 4s, motion 5, static camera. 3) Topaz upscale 1080p, grain 12%.
-SOUND LOCK: one 90s rain loop (-18 LUFS) throughout; hum 120Hz enters S2, constant after; solo piano, D minor, 72 BPM, one motif; no dialogue, bell foley only. Fairlight mix, -14 LUFS.
-QC: reject shots where ear, bell, paws or glow drift; regenerate, same seed - never edit the LOCK BLOCK."""
+LOCK BLOCK (verbatim in every prompt): 'Milo: orange tabby, amber eyes, cream chest, torn left-ear tip, red collar, brass bell, head=1/3 body, 4 white paws. Rain Lantern: squat brass, 2700K amber glow, beaded glass.' Painterly 2.5D, teal/orange, 24fps.
+SCENE SLOT: [n: place; ONE action; locked wide, 8% push-in; diagonal rain]. S1 street: shakes off rain. S2 alley: lantern flickers on. S3 bridge: follows glow. S4 doorstep: glow steadies, sleeps.
+WORKFLOW: 1) Turnaround (front/side/3/4), Midjourney v6, --cref <sheet> --cw 100, seed 4177. 2) Runway Gen-4 image-to-video, 4s, motion 5, static camera; cut on glow pulse. 3) Topaz upscale 1080p, grain 12%.
+SOUND LOCK: 90s rain loop (-18 LUFS) under all; hum 120Hz from S2 on; solo piano (D minor, 72 BPM, one motif); no dialogue, bell foley only. Fairlight, -14 LUFS.
+NEGATIVE: 'no morphing, extra limbs, new markings, colour shift'. QC: reject any ear/bell/paw/glow drift; regenerate, same seed - never edit LOCK BLOCK."""
 
 
 def main() -> None:
